@@ -193,6 +193,7 @@ class _ActivityStripRiseState extends State<ActivityStripRise> with SingleTicker
               builder: (context, occupied, _) => ActivityStrip(
                 activity: strip,
                 speedLevel: _lastLevel,
+                animating: shown != null,
                 tokensPerSecond: widget.tokensPerSecond,
                 onTap: shown == null ? null : widget.onTap,
                 todoProgress: widget.todoProgress,
@@ -223,6 +224,7 @@ class ActivityStrip extends StatefulWidget {
     this.whale = true,
     this.showTokens = true,
     this.operatingSystem,
+    this.animating = true,
   });
 
   final RunActivity activity;
@@ -248,6 +250,9 @@ class ActivityStrip extends StatefulWidget {
 
   /// 当前运行平台(`operatingSystemProvider`),用于混入对应平台的专属技巧。
   final String? operatingSystem;
+
+  /// 真的在跑任务时才让鲸鱼游动；收起过程与静止的胶囊不占 CPU。
+  final bool animating;
 
   /// 长按后统计显示多久。
   static const statsFor = Duration(seconds: 4);
@@ -315,7 +320,7 @@ class _ActivityStripState extends State<ActivityStrip> {
                           children: [
                             // 自己一层:鲸尾每帧在动,不连累玻璃里的其余内容重绘。
                             RepaintBoundary(
-                              child: WhaleTail(level: widget.speedLevel, color: whale, height: 20),
+                              child: WhaleTail(level: widget.speedLevel, color: whale, height: 20, still: !widget.animating),
                             ),
                             const SizedBox(width: 6),
                           ],
