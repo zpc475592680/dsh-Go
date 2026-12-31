@@ -86,5 +86,8 @@
   "androidShellErrorUnknown": "The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command.",
   "androidShellErrorConfirmationTimeout": "Confirmation timed out. The command did not run. If you still need it, make a new request.",
   "androidShellErrorShizukuBindTimeout": "Timed out waiting for Shizuku to start the Android Shell user service. If Shizuku is running and authorized, repeated timeouts may indicate a system compatibility issue.",
-  "androidShellErrorShizukuRequestFailed": "Couldn’t send the permission request to Shizuku. Check that the service is running and try again."
+  "androidShellErrorShizukuRequestFailed": "Couldn’t send the permission request to Shizuku. Check that the service is running and try again.",
+  "androidShellAlwaysAllow": "Shell commands without asking",
+  "androidShellAlwaysAllowHint": "When on, DSH runs Android system commands without asking each time. These commands can change system settings, delete files and uninstall apps, and mistakes cannot be undone.",
+  "androidShellAlwaysAllowWarning": "Android system commands will no longer ask. They can change system settings, delete files and uninstall apps, and mistakes cannot be undone.\n\nTurn this on?"
 }

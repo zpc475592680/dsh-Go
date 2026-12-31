@@ -86,5 +86,8 @@
   "androidShellErrorUnknown": "未能确认操作结果。先核实结果；已派发的命令不要自动重试。",
   "androidShellErrorConfirmationTimeout": "等待确认超时，命令未执行。仍需执行时请重新发起请求。",
   "androidShellErrorShizukuBindTimeout": "等待 Shizuku 启动 Android Shell 用户服务超时。若服务已运行且已授权，反复超时可能与系统兼容性有关。",
-  "androidShellErrorShizukuRequestFailed": "未能向 Shizuku 发出授权请求。请确认服务正在运行后重试。"
+  "androidShellErrorShizukuRequestFailed": "未能向 Shizuku 发出授权请求。请确认服务正在运行后重试。",
+  "androidShellAlwaysAllow": "Shell 命令免确认",
+  "androidShellAlwaysAllowHint": "打开后，DSH 执行安卓系统命令不再逐条询问。这些命令能改系统设置、删文件、卸载应用，出错无法撤销。",
+  "androidShellAlwaysAllowWarning": "以后执行安卓系统命令将不再询问。命令能改系统设置、删文件、卸载应用，出错无法撤销。\n\n确定要打开吗？"
 }

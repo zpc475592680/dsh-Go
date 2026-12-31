@@ -4266,6 +4266,15 @@ class L10nJa extends L10n {
       'コマンドによりシステムやファイルが変更される場合があります。通常は毎回確認します。「このターンで許可」を選ぶと、同じ接続方法と UID での後続のコマンドはこのターン中、確認を省略します。';
 
   @override
+  String get androidShellAlwaysAllow => 'Shell コマンドを確認なしで実行';
+
+  @override
+  String get androidShellAlwaysAllowHint => 'オンにすると、DSH は Android のシステムコマンドを毎回確認せずに実行します。システム設定の変更、ファイルの削除、アプリのアンインストールができ、誤りは元に戻せません。';
+
+  @override
+  String get androidShellAlwaysAllowWarning => 'Android のシステムコマンドは確認しなくなります。システム設定の変更、ファイルの削除、アプリのアンインストールができ、誤りは元に戻せません。\n\nオンにしますか？';
+
+  @override
   String get androidShellMasterOff => '先に前の画面で「スマホ操作」をオンにしてください。';
 
   @override

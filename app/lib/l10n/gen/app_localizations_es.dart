@@ -4465,6 +4465,15 @@ class L10nEs extends L10n {
       'Los comandos pueden cambiar el sistema y los archivos. Por defecto se confirma cada uno. «Permitir este turno» autoriza los comandos posteriores del mismo canal y UID hasta que termine el turno.';
 
   @override
+  String get androidShellAlwaysAllow => 'Comandos de Shell sin confirmar';
+
+  @override
+  String get androidShellAlwaysAllowHint => 'Si se activa, DSH ejecuta comandos del sistema Android sin preguntar cada vez. Estos comandos pueden cambiar ajustes del sistema, borrar archivos y desinstalar apps, y un error no se puede deshacer.';
+
+  @override
+  String get androidShellAlwaysAllowWarning => 'Los comandos del sistema Android ya no preguntarán. Pueden cambiar ajustes del sistema, borrar archivos y desinstalar apps, y un error no se puede deshacer.\n\n¿Activarlo?';
+
+  @override
   String get androidShellMasterOff => 'Activa primero \"Control del teléfono\" en la página anterior.';
 
   @override

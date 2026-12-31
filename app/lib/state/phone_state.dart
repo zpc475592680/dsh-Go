@@ -366,6 +366,31 @@ class PhoneController extends Notifier<PhoneState> {
     return true;
   }
 
+  /// Android Shell 永久免确认：开关只走设置页，和「始终允许」一样点一次确认。
+  Future<bool> setShellAlwaysAllow(bool enabled) async {
+    final current = state.policies;
+    if (current == null) return false;
+    final next = PhonePolicies(
+      denyPackages: current.denyPackages,
+      confirmEveryWritePackages: current.confirmEveryWritePackages,
+      alwaysAllowEnabled: current.alwaysAllowEnabled,
+      shellAlwaysAllow: enabled,
+      alwaysAllowPackages: current.alwaysAllowPackages,
+      labels: current.labels,
+      defaultDeny: current.defaultDeny,
+      defaultConfirm: current.defaultConfirm,
+      confirmMode: current.confirmMode,
+      unlocks: current.unlocks,
+      localOcrEnabled: current.localOcrEnabled,
+      autoDismissEnabled: current.autoDismissEnabled,
+      screenshotLabelsEnabled: current.screenshotLabelsEnabled,
+    );
+    final ok = await _channel.setPolicies(next);
+    if (!ok || !ref.mounted) return false;
+    state = state.copyWith(policies: _acceptedPolicyWrite(next));
+    return true;
+  }
+
   /// 每次都询问 / 本任务免确认 / 始终免确认; false when the native side refused
   /// (nothing changes). Written, it also settles a first-run choice still
   /// pending: the latest word wins.
@@ -389,6 +414,7 @@ class PhoneController extends Notifier<PhoneState> {
       denyPackages: written.denyPackages,
       confirmEveryWritePackages: written.confirmEveryWritePackages,
       alwaysAllowEnabled: written.alwaysAllowEnabled,
+      shellAlwaysAllow: written.shellAlwaysAllow,
       alwaysAllowPackages: written.alwaysAllowPackages,
       confirmMode: written.confirmMode,
       labels: current.labels,

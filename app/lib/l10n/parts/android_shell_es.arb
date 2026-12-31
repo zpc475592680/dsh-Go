@@ -69,5 +69,8 @@
   "androidShellErrorUnknown": "No se pudo confirmar el resultado. Verifícalo primero y nunca reintentes automáticamente un comando ya enviado.",
   "androidShellErrorConfirmationTimeout": "Se agotó el tiempo de confirmación. El comando no se ejecutó. Si aún lo necesitas, haz una nueva solicitud.",
   "androidShellErrorShizukuBindTimeout": "Se agotó el tiempo de espera para que Shizuku iniciase el servicio de usuario de Android Shell. Si Shizuku está en marcha y tiene autorización, los fallos repetidos pueden indicar una incompatibilidad con el sistema.",
-  "androidShellErrorShizukuRequestFailed": "No se pudo enviar la solicitud de permiso a Shizuku. Comprueba que el servicio esté activo y vuelve a intentarlo."
+  "androidShellErrorShizukuRequestFailed": "No se pudo enviar la solicitud de permiso a Shizuku. Comprueba que el servicio esté activo y vuelve a intentarlo.",
+  "androidShellAlwaysAllow": "Comandos de Shell sin confirmar",
+  "androidShellAlwaysAllowHint": "Si se activa, DSH ejecuta comandos del sistema Android sin preguntar cada vez. Estos comandos pueden cambiar ajustes del sistema, borrar archivos y desinstalar apps, y un error no se puede deshacer.",
+  "androidShellAlwaysAllowWarning": "Los comandos del sistema Android ya no preguntarán. Pueden cambiar ajustes del sistema, borrar archivos y desinstalar apps, y un error no se puede deshacer.\n\n¿Activarlo?"
 }

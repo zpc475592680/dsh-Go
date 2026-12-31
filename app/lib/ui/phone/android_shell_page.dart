@@ -11,6 +11,7 @@ import '../../phone/android_shell_channel.dart';
 import '../../state/phone_state.dart';
 import '../../state/root_state.dart';
 import '../common/app_dialog.dart';
+import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../common/risk_notice.dart';
 import '../shell/page_frame.dart';
@@ -85,6 +86,7 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
       },
     );
     unawaited(_refresh());
+    unawaited(ref.read(phoneProvider.notifier).refreshPolicies());
   }
 
   @override
@@ -198,6 +200,31 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
     }
   }
 
+  /// Shell 命令免确认：打开前问一次，关闭一次点掉（和「始终允许」一样）。
+  Future<void> _toggleAlwaysAllow(bool on) async {
+    if (_busy) return;
+    if (on) {
+      final confirmed = await showAppDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(context.l10n.androidShellAlwaysAllow),
+          content: Text(context.l10n.androidShellAlwaysAllowWarning),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(context.l10n.commonCancel)),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(context.l10n.phoneAlwaysAllowConfirm),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+    }
+    final ok = await ref.read(phoneProvider.notifier).setShellAlwaysAllow(on);
+    if (!mounted) return;
+    if (!ok) showBriefNotice(context, context.l10n.phoneAlwaysAllowSaveFailed);
+  }
+
   /// Stop remains available while a pairing/connection request is pending.
   Future<void> _stop() async {
     if (_stopping) return;
@@ -279,6 +306,25 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
       children: [
         if (widget.forAccessibilityRestore) PhoneNote(text: l10n.a11yRestoreIndependentSetup),
         PhoneNote(tone: NoteTone.warn, text: l10n.androidShellConfirmationNote),
+        ListPageCard(
+          margin: _margin,
+          children: [
+            ListPageRow(
+              icon: AppIcons.terminal,
+              title: l10n.androidShellAlwaysAllow,
+              titleMaxLines: 2,
+              subtitle: l10n.androidShellAlwaysAllowHint,
+              subtitleMaxLines: 4,
+              trailing: Switch(
+                key: const ValueKey('android-shell-always-allow'),
+                value: phone.policies?.shellAlwaysAllow ?? false,
+                onChanged: phone.policies == null || _busy
+                    ? null
+                    : feelToggle((value) => unawaited(_toggleAlwaysAllow(value))),
+              ),
+            ),
+          ],
+        ),
         if (!phone.status.enabled) PhoneNote(text: l10n.androidShellMasterOff),
         ListPageCard(
           margin: _margin,

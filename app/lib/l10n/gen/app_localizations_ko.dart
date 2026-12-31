@@ -4273,6 +4273,15 @@ class L10nKo extends L10n {
       '명령으로 시스템과 파일이 바뀔 수 있어요. 기본적으로 매번 확인해요. ‘이번 턴 허용’을 선택하면 이 턴이 끝날 때까지 같은 채널과 UID로 실행하는 후속 명령은 묻지 않아요.';
 
   @override
+  String get androidShellAlwaysAllow => 'Shell 명령 확인 없이 실행';
+
+  @override
+  String get androidShellAlwaysAllowHint => '켜면 DSH가 Android 시스템 명령을 매번 묻지 않고 실행해요. 시스템 설정 변경, 파일 삭제, 앱 제거가 가능하며 실수는 되돌릴 수 없어요.';
+
+  @override
+  String get androidShellAlwaysAllowWarning => 'Android 시스템 명령은 더 이상 묻지 않아요. 시스템 설정 변경, 파일 삭제, 앱 제거가 가능하며 실수는 되돌릴 수 없어요.\n\n켤까요?';
+
+  @override
   String get androidShellMasterOff => '먼저 이전 페이지에서 \'휴대폰 제어\'를 켜주세요.';
 
   @override

@@ -1142,6 +1142,7 @@ class PhonePolicies {
     this.denyPackages = const [],
     this.confirmEveryWritePackages = const [],
     this.alwaysAllowEnabled = false,
+    this.shellAlwaysAllow = false,
     this.alwaysAllowPackages = const [],
     this.labels = const {},
     this.defaultDeny = const [],
@@ -1161,6 +1162,7 @@ class PhonePolicies {
       confirmEveryWritePackages: _strings(m['confirmEveryWritePackages']),
       // Only an explicit true turns it on; a missing or malformed value is off.
       alwaysAllowEnabled: m['alwaysAllowEnabled'] == true,
+      shellAlwaysAllow: m['shellAlwaysAllow'] == true,
       alwaysAllowPackages: _strings(m['alwaysAllowPackages']),
       labels: {
         for (final e in _map(m['labels']).entries)
@@ -1185,6 +1187,9 @@ class PhonePolicies {
 
   /// 始终允许: send content to these apps without asking.
   final bool alwaysAllowEnabled;
+
+  /// Android Shell 永久免确认：默认关闭，只从设置页打开。
+  final bool shellAlwaysAllow;
   final List<String> alwaysAllowPackages;
 
   /// Package → app label, from the native side.
@@ -1212,6 +1217,7 @@ class PhonePolicies {
     'denyPackages': denyPackages,
     'confirmEveryWritePackages': confirmEveryWritePackages,
     'alwaysAllowEnabled': alwaysAllowEnabled,
+    'shellAlwaysAllow': shellAlwaysAllow,
     'alwaysAllowPackages': alwaysAllowPackages,
     'confirmMode': confirmMode.name,
   };
@@ -1220,6 +1226,7 @@ class PhonePolicies {
     denyPackages: denyPackages,
     confirmEveryWritePackages: confirmEveryWritePackages,
     alwaysAllowEnabled: alwaysAllowEnabled,
+    shellAlwaysAllow: shellAlwaysAllow,
     alwaysAllowPackages: alwaysAllowPackages,
     labels: labels,
     defaultDeny: defaultDeny,
@@ -1235,6 +1242,7 @@ class PhonePolicies {
     denyPackages: denyPackages,
     confirmEveryWritePackages: confirmEveryWritePackages,
     alwaysAllowEnabled: alwaysAllowEnabled,
+    shellAlwaysAllow: shellAlwaysAllow,
     alwaysAllowPackages: alwaysAllowPackages,
     labels: labels,
     defaultDeny: defaultDeny,
@@ -1250,6 +1258,7 @@ class PhonePolicies {
     denyPackages: denyPackages,
     confirmEveryWritePackages: confirmEveryWritePackages,
     alwaysAllowEnabled: alwaysAllowEnabled,
+    shellAlwaysAllow: shellAlwaysAllow,
     alwaysAllowPackages: alwaysAllowPackages,
     labels: labels,
     defaultDeny: defaultDeny,
@@ -1265,6 +1274,7 @@ class PhonePolicies {
     denyPackages: denyPackages,
     confirmEveryWritePackages: confirmEveryWritePackages,
     alwaysAllowEnabled: alwaysAllowEnabled,
+    shellAlwaysAllow: shellAlwaysAllow,
     alwaysAllowPackages: alwaysAllowPackages,
     labels: labels,
     defaultDeny: defaultDeny,
@@ -1280,6 +1290,7 @@ class PhonePolicies {
     denyPackages: denyPackages,
     confirmEveryWritePackages: confirmEveryWritePackages,
     alwaysAllowEnabled: alwaysAllowEnabled,
+    shellAlwaysAllow: shellAlwaysAllow,
     alwaysAllowPackages: alwaysAllowPackages,
     labels: labels,
     defaultDeny: defaultDeny,
@@ -1324,6 +1335,7 @@ class PhonePolicies {
       denyPackages: deny,
       confirmEveryWritePackages: confirm,
       alwaysAllowEnabled: alwaysAllowEnabled,
+      shellAlwaysAllow: shellAlwaysAllow,
       alwaysAllowPackages: alwaysAllowPackages,
       labels: labels,
       defaultDeny: defaultDeny,
@@ -1341,6 +1353,7 @@ class PhonePolicies {
     denyPackages: denyPackages,
     confirmEveryWritePackages: confirmEveryWritePackages,
     alwaysAllowEnabled: enabled,
+    shellAlwaysAllow: shellAlwaysAllow,
     alwaysAllowPackages: packages,
     labels: labels,
     defaultDeny: defaultDeny,
@@ -1763,6 +1776,10 @@ class PhoneChannel {
 
   Future<bool> setAutoDismissEnabled(bool enabled) =>
       _bool('setPolicies', {'autoDismissEnabled': enabled});
+
+  /// Android Shell 永久免确认：和「始终允许」一样，只走设置页。
+  Future<bool> setShellAlwaysAllow(bool enabled) =>
+      _bool('setPolicies', {'shellAlwaysAllow': enabled});
 
   Future<bool> setScreenshotLabelsEnabled(bool enabled) => _bool('setPolicies', {'screenshotLabelsEnabled': enabled});
 

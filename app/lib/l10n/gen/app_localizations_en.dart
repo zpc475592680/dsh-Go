@@ -4407,6 +4407,15 @@ class L10nEn extends L10n {
       'Commands may change system settings and files. Each needs approval by default. “Allow this turn” covers later commands on the same channel with the same UID until the turn ends.';
 
   @override
+  String get androidShellAlwaysAllow => 'Shell commands without asking';
+
+  @override
+  String get androidShellAlwaysAllowHint => 'When on, DSH runs Android system commands without asking each time. These commands can change system settings, delete files and uninstall apps, and mistakes cannot be undone.';
+
+  @override
+  String get androidShellAlwaysAllowWarning => 'Android system commands will no longer ask. They can change system settings, delete files and uninstall apps, and mistakes cannot be undone.\n\nTurn this on?';
+
+  @override
   String get androidShellMasterOff => 'Turn on Phone control on the previous page first.';
 
   @override

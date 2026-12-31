@@ -12,6 +12,8 @@ data class PhonePolicies(
     val unlocks: PhoneUnlocks = PhoneUnlocks(),
     /** 始终允许: the master switch for [alwaysAllowPackages]. Off by default. */
     val alwaysAllowEnabled: Boolean = false,
+    /** Android Shell 永久免确认：默认关闭，只从设置页打开。 */
+    val shellAlwaysAllow: Boolean = false,
     /** 始终允许的 App: set only from 设置 › 手机操控 › 始终允许, never from a confirmation. */
     val alwaysAllowPackages: List<String> = emptyList(),
     /** Allows local dismissal of known ordinary prompts during a wait. */
@@ -26,6 +28,7 @@ data class PhonePolicies(
         "unlocks" to unlocks.toMap(),
         "alwaysAllowEnabled" to alwaysAllowEnabled,
         "alwaysAllowPackages" to alwaysAllowPackages,
+        "shellAlwaysAllow" to shellAlwaysAllow,
         "autoDismissEnabled" to autoDismissEnabled,
         "screenshotLabelsEnabled" to screenshotLabelsEnabled,
     )
@@ -43,6 +46,7 @@ data class PhonePolicies(
                 confirmMode = ConfirmMode.fromWire(map?.get("confirmMode") as? String) ?: base.confirmMode,
                 unlocks = PhoneUnlocks.fromMap(map?.get("unlocks") as? Map<*, *>, base.unlocks),
                 alwaysAllowEnabled = map?.get("alwaysAllowEnabled") as? Boolean ?: base.alwaysAllowEnabled,
+                shellAlwaysAllow = map?.get("shellAlwaysAllow") as? Boolean ?: base.shellAlwaysAllow,
                 alwaysAllowPackages = list("alwaysAllowPackages", base.alwaysAllowPackages),
                 autoDismissEnabled = map?.get("autoDismissEnabled") as? Boolean ?: base.autoDismissEnabled,
                 screenshotLabelsEnabled = map?.get("screenshotLabelsEnabled") as? Boolean ?: base.screenshotLabelsEnabled,

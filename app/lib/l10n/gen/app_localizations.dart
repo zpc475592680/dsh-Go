@@ -7861,6 +7861,21 @@ abstract class L10n {
   /// **'命令可能修改系统和文件。默认逐条确认。选「本轮允许」后，本轮同一通道、同一 UID 的后续命令不再询问。'**
   String get androidShellConfirmationNote;
 
+  /// No description provided for @androidShellAlwaysAllow.
+  ///
+  /// In zh, this message translates to:
+  /// **'Shell 命令免确认'**
+  String get androidShellAlwaysAllow;
+
+  /// No description provided for @androidShellAlwaysAllowHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开后，DSH 执行安卓系统命令不再逐条询问。这些命令能改系统设置、删文件、卸载应用，出错无法撤销。'**
+  String get androidShellAlwaysAllowHint;
+
+  /// No description provided for @androidShellAlwaysAllowWarning.
+  String get androidShellAlwaysAllowWarning;
+
   /// No description provided for @androidShellMasterOff.
   ///
   /// In zh, this message translates to:
