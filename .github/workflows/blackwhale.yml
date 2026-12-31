@@ -75,12 +75,18 @@ jobs:
             -Dorg.gradle.workers.max=2
         run: |
           df -h /
-          flutter build apk --release --target-platform android-arm64
+          # 照抄上游 tooling/build-apk.sh:142 的参数，--flavor 是关键
+          flutter build apk --release \
+            --flavor arm64 \
+            --target-platform android-arm64 \
+            --build-name 2.3.3 \
+            --build-number "$(date +%Y%m%d%H)" \
+            --dart-define=DSH_APP_VERSION=2.3.3
           df -h /
 
       - name: 验证
         run: |
-          APK=$(find app/build -name "*.apk" | head -1)
+          APK=$(find app/build/app/outputs/flutter-apk -name "*arm64*release*.apk" | head -1); [ -z "$APK" ] && APK=$(find app/build -name "*.apk" | head -1)
           [ -z "$APK" ] && { echo "没找到 APK"; exit 1; }
           echo "产物: $APK ($(stat -c %s "$APK") 字节)"
           BT=$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)
