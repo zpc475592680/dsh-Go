@@ -37,6 +37,7 @@ class DrawerTopLine extends ConsumerWidget {
     final Widget line;
     if (days == 0) {
       line = BrandLockup(
+        iconWhale: true,
         key: const ValueKey('brand'),
         height: height,
       );
@@ -48,6 +49,7 @@ class DrawerTopLine extends ConsumerWidget {
       final before = words.substring(0, at).trim();
       final after = words.substring(at + '$days'.length).trim();
       line = BrandLockup(
+        iconWhale: true,
         key: const ValueKey('days'),
         height: height,
         // Figures stand on the cap band, as 「DSH」 does.

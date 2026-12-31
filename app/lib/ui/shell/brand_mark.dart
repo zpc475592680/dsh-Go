@@ -24,7 +24,7 @@ const _whaleIconDark = 'assets/brand/whale_icon_dark.png';
 /// - [color]: one flat tint (a quiet footer, white on the poster card).
 /// - [tile]: the launcher tile, the glyph on the icon's gradient rounded square.
 class BrandMark extends StatelessWidget {
-  const BrandMark({super.key, this.size = 28, this.color, this.tile = false});
+  const BrandMark({super.key, this.size = 28, this.color, this.tile = false, this.iconWhale = false});
 
   /// Height of the glyph (its width is [aspect] × this), or the side of the tile when
   /// [tile] is true.
@@ -35,6 +35,10 @@ class BrandMark extends StatelessWidget {
 
   /// Draw the launcher tile (splash, about, update).
   final bool tile;
+
+  /// 用 App 图标那只鲸鱼（白腹、白眼球）代替矢量鲸。
+  /// 只有抽屉左上角打开它：其余调用点（启动页、关于页、分享卡…）保持原样。
+  final bool iconWhale;
 
   /// Width / height of the glyph.
   static const aspect = BrandGlyph.aspect;
@@ -64,8 +68,8 @@ class BrandMark extends StatelessWidget {
         : Theme.of(context).brightness == Brightness.dark
         ? _Style.dark
         : _Style.light;
-    // 黑鲸版：只有「彩色鲸」这两档换图标那只；平涂（mono）与启动图块（tile）保持原样。
-    final marks = (style == _Style.light || style == _Style.dark)
+    // 黑鲸版：只有显式要图标鲸的调用点才换；平涂（mono）与启动图块（tile）照旧。
+    final marks = iconWhale && (style == _Style.light || style == _Style.dark)
         ? (style == _Style.dark ? _whaleIconDark : _whaleIconLight)
         : null;
     return Semantics(
@@ -158,6 +162,7 @@ class BrandLockup extends StatelessWidget {
     this.color,
     this.glyphColor,
     this.word,
+    this.iconWhale = false,
   });
 
   /// The lockup's size; the word is set at 0.95 × this unless [fontSize] is given.
@@ -177,6 +182,9 @@ class BrandLockup extends StatelessWidget {
   /// Drawn in place of [label] at the word's size (the drawer's online count);
   /// the glyph still centres on [label]'s band.
   final Widget? word;
+
+  /// 用 App 图标那只鲸鱼（只给抽屉用）。
+  final bool iconWhale;
 
   /// Glyph height / word size.
   static const glyphScale = 1.25;
@@ -215,9 +223,9 @@ class BrandLockup extends StatelessWidget {
           // A baseline this far below the glyph's top puts its visual centre on the
           // word's x-height (or cap-height) centre when the row aligns baselines.
           // 彩色鲸（glyphColor 为 null）走图标鲸，中心按图标那张图算。
-          baseline: glyph * (glyphColor == null ? BrandMark.iconVisualCentre.dy : BrandMark.visualCentre.dy) +
+          baseline: glyph * (iconWhale ? BrandMark.iconVisualCentre.dy : BrandMark.visualCentre.dy) +
               centreRise(label, drawn),
-          child: BrandMark(size: glyph, color: glyphColor),
+          child: BrandMark(size: glyph, color: glyphColor, iconWhale: iconWhale),
         ),
         SizedBox(width: drawn * gapScale),
         word ??
