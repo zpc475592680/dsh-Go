@@ -60,6 +60,14 @@ jobs:
           cp app/side.keystore side.keystore
           printf 'storeFile=side.keystore\nstorePassword=dshside2026\nkeyAlias=dshside\nkeyPassword=dshside2026\n' > key.properties
 
+      - name: 补 manifest 到 runtime/out（assets 真实来源）
+        run: |
+          DEST="runtime/out/arm64-v8a/assets/runtime"
+          mkdir -p "$DEST"
+          cp app/assets/runtime/manifest.json "$DEST/"
+          ls -la "$DEST"
+          python3 -c "import json;d=json.load(open('$DEST/manifest.json'));print('版本:',d['runtimeVersion'])"
+
       - name: 拉依赖
         working-directory: app
         run: flutter pub get
