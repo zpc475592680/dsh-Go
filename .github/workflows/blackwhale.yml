@@ -1,0 +1,97 @@
+# 黑鲸版构建：原版包名，复用现有引擎
+name: 构建黑鲸版
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: 腾出磁盘
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost \
+            /usr/share/swift /opt/hostedtoolcache/CodeQL /opt/microsoft \
+            /usr/local/graalvm /usr/lib/mono 2>/dev/null || true
+          sudo rm -rf /usr/local/lib/android/sdk/ndk 2>/dev/null || true
+          sudo apt-get clean
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 缓存 Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('app/android/**/*.gradle*', 'app/android/**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: 签名密钥
+        run: |
+          cd app/android
+          keytool -genkeypair -v -keystore app/side.keystore -storetype PKCS12 \
+            -keyalg RSA -keysize 2048 -validity 10950 -alias dshside \
+            -storepass dshside2026 -keypass dshside2026 \
+            -dname "CN=dsh-side, O=DSH-TEST, C=CN"
+          cp app/side.keystore side.keystore
+          printf 'storeFile=side.keystore\nstorePassword=dshside2026\nkeyAlias=dshside\nkeyPassword=dshside2026\n' > key.properties
+
+      - name: 拉依赖
+        working-directory: app
+        run: flutter pub get
+
+      - name: 编译
+        working-directory: app
+        env:
+          GRADLE_OPTS: >-
+            -Xmx3g -XX:MaxMetaspaceSize=768m
+            -XX:ReservedCodeCacheSize=256m
+            -Dorg.gradle.daemon=false
+            -Dorg.gradle.vfs.watch=false
+            -Dorg.gradle.workers.max=2
+        run: |
+          df -h /
+          flutter build apk --release --target-platform android-arm64
+          df -h /
+
+      - name: 验证
+        run: |
+          APK=$(find app/build -name "*.apk" | head -1)
+          [ -z "$APK" ] && { echo "没找到 APK"; exit 1; }
+          echo "产物: $APK ($(stat -c %s "$APK") 字节)"
+          BT=$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)
+          "${BT}aapt" dump badging "$APK" | grep -E "^package:|application-label:"
+          "${BT}apksigner" verify --print-certs "$APK" | head -2
+          unzip -p "$APK" assets/runtime/manifest.json > /tmp/mf.json 2>/dev/null || true
+          [ -s /tmp/mf.json ] && python3 -c "import json;d=json.load(open('/tmp/mf.json'));print('manifest:',d['runtimeVersion'])" || echo "manifest 缺失"
+          cp "$APK" DSH-Go-黑鲸版.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DSH-Go-黑鲸版
+          path: DSH-Go-黑鲸版.apk
+          retention-days: 30

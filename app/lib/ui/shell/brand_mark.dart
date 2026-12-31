@@ -105,7 +105,13 @@ class _BrandPainter extends CustomPainter {
       ..drawPath(BrandGlyph.body, Paint()..shader = dark ? BrandGlyph.tailDark : BrandGlyph.tailLight)
       ..drawPath(BrandGlyph.fin, Paint()..shader = dark ? BrandGlyph.finDark : BrandGlyph.finLight)
       ..drawPath(BrandGlyph.belly, Paint()..shader = dark ? BrandGlyph.bellyDark : BrandGlyph.bellyLight)
-      ..drawPath(BrandGlyph.bubble, Paint()..shader = dark ? BrandGlyph.bubbleDark : BrandGlyph.bubbleLight);
+      ..drawPath(BrandGlyph.bubble, Paint()..shader = dark ? BrandGlyph.bubbleDark : BrandGlyph.bubbleLight)
+      // The pupil: white eye on a dark body, dark eye on a light one.
+      ..drawCircle(
+        const Offset(72.3, 52.4),
+        1.9,
+        Paint()..color = dark ? const Color(0xFFFFFFFF) : const Color(0xFF0A0A0A),
+      );
   }
 
   @override

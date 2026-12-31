@@ -36,7 +36,11 @@ class DrawerTopLine extends ConsumerWidget {
     final size = height * 0.95;
     final Widget line;
     if (days == 0) {
-      line = BrandLockup(key: const ValueKey('brand'), height: height);
+      line = BrandLockup(
+        key: const ValueKey('brand'),
+        height: height,
+        glyphColor: scheme.onSurface,
+      );
     } else {
       // The words around the figures, in the language's own order.
       final words = l10n.visitTopLine(days);
@@ -49,6 +53,7 @@ class DrawerTopLine extends ConsumerWidget {
         height: height,
         // Figures stand on the cap band, as 「DSH」 does.
         label: '0',
+        glyphColor: scheme.onSurface,
         word: Row(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.baseline,
