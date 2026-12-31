@@ -72,11 +72,6 @@
         android:extractNativeLibs="true"
         android:requestLegacyExternalStorage="true"
         android:networkSecurityConfig="@xml/network_security_config">
-        <!-- Impeller's Vulkan backend janks on some Adreno drivers (upstream issues #3964,
-             #4341); this device renders far smoother on the Skia GLES path. -->
-        <meta-data
-            android:name="io.flutter.embedding.android.EnableImpeller"
-            android:value="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
