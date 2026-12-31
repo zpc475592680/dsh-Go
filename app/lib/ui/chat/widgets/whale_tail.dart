@@ -11,15 +11,21 @@ import 'package:flutter/widgets.dart';
 
 import '../../../performance/refresh_rate.dart';
 
-/// DeepSeek 官方蓝。浅色玻璃上约 3.9–4.3:1(图形的 3:1 线以上)。
+/// DeepSeek 官方蓝（保留，主题包与外部仍可能引用）。
 const deepSeekBlue = Color(0xFF4D6BFE);
 
 /// 深色模式的提亮版:同色相,OKLCH(0.70, 0.15, 270),在深色页面和玻璃
 /// (#14171E–#343944)上 4.2–6:1。只给图形用,文字仍用 onSurface。
 const deepSeekBlueDark = Color(0xFF7A98FB);
 
+/// 黑鲸版的墨色：与 App 图标同一支墨（#0A0A0A）。浅色玻璃上对比充足。
+const whaleInk = Color(0xFF0A0A0A);
+
+/// 深色页面上黑看不见，用图标腹部的白。
+const whaleInkDark = Color(0xFFF5F5F5);
+
 /// 按亮度取鲸尾的默认颜色。
-Color whaleColorFor(Brightness brightness) => brightness == Brightness.dark ? deepSeekBlueDark : deepSeekBlue;
+Color whaleColorFor(Brightness brightness) => brightness == Brightness.dark ? whaleInkDark : whaleInk;
 
 /// 一档动画:一张精灵图,[frames] 帧,每帧 [frameMs] 毫秒(0 = 静止)。
 class WhaleSheet {

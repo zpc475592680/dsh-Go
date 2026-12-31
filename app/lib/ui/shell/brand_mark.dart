@@ -5,6 +5,12 @@ import '../../state/app_info.dart';
 import '../theme/theme.dart';
 import 'brand_glyph.g.dart';
 
+/// 黑鲸版：抽屉左上角那只鲸鱼直接取 App 图标里的那只（白腹、白眼球、
+/// 白气泡，墨色身体）。图标前景是 432 px 的 PNG，这里存两份按画框
+/// （[BrandGlyph.aspect]）裁好的透明图，浅色页用墨色身体，深色页换白身。
+const _whaleIconLight = 'assets/brand/whale_icon.png';
+const _whaleIconDark = 'assets/brand/whale_icon_dark.png';
+
 /// The dsh-go mark: a fish tail with its bubble.
 ///
 /// Vector paths generated from the brand masters in `assets/brand/`
@@ -33,6 +39,9 @@ class BrandMark extends StatelessWidget {
   /// Width / height of the glyph.
   static const aspect = BrandGlyph.aspect;
 
+  /// 图标鲸（[BrandMark] 彩色鲸两档）的视觉中心：墨迹面积质心，按画框比例。
+  static const iconVisualCentre = Offset(0.432, 0.498);
+
   /// The glyph's visual centre, the area centroid of its ink, as fractions of its
   /// width and height from the top left. A little below the box's centre: the body
   /// carries the weight.
@@ -55,13 +64,26 @@ class BrandMark extends StatelessWidget {
         : Theme.of(context).brightness == Brightness.dark
         ? _Style.dark
         : _Style.light;
+    // 黑鲸版：只有「彩色鲸」这两档换图标那只；平涂（mono）与启动图块（tile）保持原样。
+    final marks = (style == _Style.light || style == _Style.dark)
+        ? (style == _Style.dark ? _whaleIconDark : _whaleIconLight)
+        : null;
     return Semantics(
       label: AppInfo.wordmark,
       image: true,
-      child: CustomPaint(
-        size: tile ? Size.square(size) : Size(size * aspect, size),
-        painter: _BrandPainter(style, color),
-      ),
+      child: marks == null
+          ? CustomPaint(
+              size: tile ? Size.square(size) : Size(size * aspect, size),
+              painter: _BrandPainter(style, color),
+            )
+          : Image.asset(
+              marks,
+              height: size,
+              width: size * aspect,
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.medium,
+              isAntiAlias: true,
+            ),
     );
   }
 }
@@ -192,7 +214,9 @@ class BrandLockup extends StatelessWidget {
         _GlyphBaseline(
           // A baseline this far below the glyph's top puts its visual centre on the
           // word's x-height (or cap-height) centre when the row aligns baselines.
-          baseline: glyph * BrandMark.visualCentre.dy + centreRise(label, drawn),
+          // 彩色鲸（glyphColor 为 null）走图标鲸，中心按图标那张图算。
+          baseline: glyph * (glyphColor == null ? BrandMark.iconVisualCentre.dy : BrandMark.visualCentre.dy) +
+              centreRise(label, drawn),
           child: BrandMark(size: glyph, color: glyphColor),
         ),
         SizedBox(width: drawn * gapScale),

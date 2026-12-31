@@ -39,7 +39,6 @@ class DrawerTopLine extends ConsumerWidget {
       line = BrandLockup(
         key: const ValueKey('brand'),
         height: height,
-        glyphColor: scheme.onSurface,
       );
     } else {
       // The words around the figures, in the language's own order.
@@ -53,7 +52,6 @@ class DrawerTopLine extends ConsumerWidget {
         height: height,
         // Figures stand on the cap band, as 「DSH」 does.
         label: '0',
-        glyphColor: scheme.onSurface,
         word: Row(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.baseline,
