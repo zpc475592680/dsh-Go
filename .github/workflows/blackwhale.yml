@@ -81,7 +81,8 @@ jobs:
             --target-platform android-arm64 \
             --build-name 2.3.3 \
             --build-number "$(date +%Y%m%d%H)" \
-            --dart-define=DSH_APP_VERSION=2.3.3
+            --dart-define=DSH_APP_VERSION=2.3.3 \
+            --no-shrink
           df -h /
 
       - name: 验证
